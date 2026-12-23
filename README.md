@@ -1,2 +1,2 @@
 # PHPSECURITY-
-Test new ideas and coming with different ways 
+Experiment with new PHP security concepts and explore alternative approaches to defending against vulnerabilities.
