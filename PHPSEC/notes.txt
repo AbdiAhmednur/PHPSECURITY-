@@ -1,0 +1,154 @@
+you need prevant attackers or hackers from raching the loigin page 
+
+make sure to add a first layer of defance
+
+developer or admin portal from your office IP 
+
+Only people who have access to the ht file should have access to the login page 
+
+config or backups or directories should be locked to specific trusted host // internxt, one drive, and google drive 
+
+
+// commennt 
+
+Allow only specific IP to access/admin/order
+Deny, Allow
+Deny from all 
+Allow from 92.17.189.172
+
+// below is an example of it should look 
+
+# Restrict access to authorised IP addresses only
+# All other IP addresses are denied automatically
+
+Require ip 203.0.113.10
+
+Below is an example of you can restrict using ips and htaccess files 
+
+Order Deny,Allow
+Deny from all
+Allow from YOUR_IP_ADDRESS
+
+sometimes some users or hackers can install harmful code on your website 
+
+
+using a .htaccess can solve this problem 
+
+prevent execution of PHP files in /uploads 
+
+<filesMatch "/.php$">
+order Allow,Deny
+Deny from all 
+</filesMatch> 
+
+if anyone puts a .php file inside/uploads/ will return 403 forbidden, even if someone tries to run it. 
+
+when using the code above you have to use a new .htaccess file and then paste in the code 
+
+
+
+https://www.askapache.com/htaccess/using-filesmatch-and-files-in-htaccess/
+
+
+
+-----------------------------------------------------------------------------------
+
+fixing errors
+
+
+A lot of errors can happene when too many people use your app it is important to have a good hosting like siteground 
+
+ The risk of not fixing logged errors 
+
+- security vaunrabilities stay open
+
+- leaked sensative data 
+
+- performence issues 
+
+- user experiance problems
+
+- It keeps logged clean 
+
+- closes security loop holes 
+
+- better maintability 
+
+- clean up and fix the errors in your logged file 
+
+If issues are not fixed logged errors will keep growing taking up hosting space etc. 
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+// why you should do validation on the backend 
+
+validation is the process of checking if the data coming from the user is correct, safe, and expected.  
+
+1. attackers can bypass javascript validation
+
+they can use tools such as curl and postman to hack your website and by pass your script and send melious code 
+
+this can cause an xxs attack and never trust a client action 
+
+
+2. false trust in client side code 
+
+only trust what serves trust and do not trust a clients action 
+
+
+3. security vaunrabilities remain opn 
+
+4. make sure sure to set logic with common sense  
+
+
+// benefits of backend validation 
+
+1. data integrity 
+
+2. security enforcement 
+
+prevent attckes such as sql injectons, xxs attacks, or melious file uploads 
+
+3. consistancy 
+
+4. defense in depth 
+
+
+the two platforms are here 
+
+https://www.w3schools.com/php/php_filter.asp
+
+----------------------------------------------------------------------------------------------------------------------
+
+look into session fixation 
+
+Session fixation is a common type of web security attack. It happens when a hacker tricks a user into clicking a link containing a session ID controlled by the attacker. 
+If the website accepts that session ID and the user logs in, the attacker may be able to use the same session ID to access the user's account without knowing their password.
+
+// Using session_regenerate_id(true) after a successful login helps prevent session fixation attacks.
+//
+
+Force HTTPS
+
+//  without HTTPS, attackers can sniff session IDs over the network
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+sql injection is a web security vulnerabilty and it can make easy for people to hack your website
+
+they insert meliouse code into login forms, search boxes etc and if your code directly insers user input into SQL, the attacker can bypass the logins, read data or even delete tables 
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Cross-Site Request Forgery is an attack where a hacker tricks a user into perfoming actions he did not intent to do 
+
+you can use CSFR tokens as the best defance hackers that recreate html pages // CSFR is the best defance
+generate a random token for each form/request 
+Store it users session and embed it in forms. 
+on form submission, check if the token matches. 
+
+hash_equals() securely compares two strings, 
+such as CSRF tokens, to check if they match while protecting against timing attacks.
+
